@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Relay — The handoffs run themselves.</title>
+<meta name="description" content="Relay runs the steps between your apps and only pulls in a person when it matters." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="trails" aria-hidden="true">
+  <canvas id="trails"></canvas>
+  <div class="trails__glow"></div>
+</div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="brand" href="#top" aria-label="Relay home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 5.5 11.6 12 6 18.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 5.5 18.2 12l-5.6 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand__word">Relay</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#product">Product</a>
+      <a href="#canvas">How it works</a>
+      <a href="#customers">Customers</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+
+    <div class="hdr__right">
+      <span class="status"><i class="status__dot"></i>all systems normal</span>
+      <a class="btn btn--lime btn--sm" href="#pricing">Start free</a>
+      <button class="hdr__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────────── HERO ───────────────────────────── -->
+  <section class="hero" id="product">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="pill pill--eyebrow"><i class="dot"></i>open beta / 240 apps connected</span>
+
+        <h1 class="hero__title">
+          The handoffs run
+          <span class="serif">themselves.</span>
+        </h1>
+
+        <p class="hero__sub">
+          Relay runs the steps between your apps and only pulls in
+          a person when it matters.
+        </p>
+
+        <div class="hero__cta">
+          <a class="btn btn--lime" href="#pricing">Start free</a>
+          <a class="btn btn--ghost" href="#canvas">
+            <span class="play" aria-hidden="true"></span>
+            Watch a build, 2 minutes
+          </a>
+        </div>
+
+        <p class="micro">free for 14 days / no card / no call with sales</p>
+      </div>
+
+      <!-- live workflow canvas -->
+      <div class="canvas-card" data-reveal>
+        <div class="cc__head">
+          <span class="cc__name">Refunds over 5000</span>
+          <span class="cc__meta">3 steps / 1 branch</span>
+          <span class="cc__state"><i class="status__dot"></i>running</span>
+        </div>
+
+        <div class="cc__stage">
+          <div class="cc__tools" aria-hidden="true">
+            <button type="button" class="tool tool--on">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 2.5 12.5 7 8.6 8.2 6.9 12.4z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="tool">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M8 3.5v9M3.5 8h9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="tool">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M9 2.5 4.5 9H8l-1 4.5L11.5 7H8z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <span class="cc__pct">100%</span>
+
+          <svg class="cc__edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="edge" d="M21 52 C33 52 36 30 49 30" />
+            <path class="edge" d="M49 30 C63 30 67 26 81 26" />
+            <path class="edge" d="M49 30 C62 34 68 66 81 66" />
+            <path class="edge-glow" d="M21 52 C33 52 36 30 49 30" />
+            <path class="edge-glow" d="M49 30 C63 30 67 26 81 26" />
+            <path class="edge-glow" d="M49 30 C62 34 68 66 81 66" />
+            <circle class="spark" r="0.85"><animateMotion dur="4.4s" repeatCount="indefinite" path="M21 52 C33 52 36 30 49 30"/></circle>
+            <circle class="spark" r="0.85"><animateMotion dur="4.4s" begin="1.5s" repeatCount="indefinite" path="M49 30 C63 30 67 26 81 26"/></circle>
+            <circle class="spark" r="0.85"><animateMotion dur="4.4s" begin="2.9s" repeatCount="indefinite" path="M49 30 C62 34 68 66 81 66"/></circle>
+          </svg>
+
+          <div class="node" style="left:21%; top:52%">
+            <b>Refund created</b>
+            <span>stripe</span>
+          </div>
+
+          <div class="node node--on" style="left:49%; top:30%">
+            <b>Amount over 5000</b>
+            <span>condition</span>
+          </div>
+
+          <span class="blabel" style="left:61%; top:19%">true</span>
+          <span class="blabel" style="left:61%; top:46%">else</span>
+
+          <div class="node" style="left:81%; top:26%">
+            <b>Ask finance</b>
+            <span class="node__wait">waiting on a person</span>
+            <em>+ 28 min</em>
+          </div>
+
+          <div class="node" style="left:81%; top:66%">
+            <b>Log to warehouse</b>
+            <span>postgres</span>
+          </div>
+        </div>
+
+        <div class="cc__foot">
+          <span class="cc__footlabel">last runs</span>
+          <ul class="runs">
+            <li><i class="runs__dot"></i><span class="runs__t">01:41:23</span><span class="runs__n">refunds over 5000</span><span class="runs__d">12 s</span></li>
+            <li><i class="runs__dot runs__dot--dim"></i><span class="runs__t">01:39:57</span><span class="runs__n">weekly export</span><span class="runs__d">1.5 s</span></li>
+            <li><i class="runs__dot runs__dot--dim"></i><span class="runs__t">01:38:14</span><span class="runs__n">invoice reminder</span><span class="runs__d">410 ms</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────── ONE CANVAS ────────────────────────── -->
+  <section class="sect" id="canvas">
+    <div class="wrap feat">
+      <div class="feat__copy" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>02 / canvas</span>
+        <h2>One canvas,<br />every branch</h2>
+        <p>
+          Drop a trigger, add a condition, split the path.
+          A step that fails or waits is retried four times
+          before anyone is paged.
+        </p>
+      </div>
+
+      <div class="panel timings" data-reveal>
+        <div class="panel__head">
+          <span>run 01:41:23</span>
+          <span class="panel__meta">refunds over 5000</span>
+        </div>
+
+        <ul class="bars">
+          <li>
+            <span class="bars__l">fail refund</span>
+            <span class="bars__track"><i style="--w:22%; --c:var(--lime)"></i></span>
+            <span class="bars__v">41 ms</span>
+          </li>
+          <li>
+            <span class="bars__l">retry</span>
+            <span class="bars__track"><i style="--w:52%"></i></span>
+            <span class="bars__v">1.4 s</span>
+          </li>
+          <li>
+            <span class="bars__l">branch: over 5000</span>
+            <span class="bars__track"><i style="--w:14%"></i></span>
+            <span class="bars__v">5 ms</span>
+          </li>
+          <li>
+            <span class="bars__l">ask finance</span>
+            <span class="bars__track"><i style="--w:9%"></i></span>
+            <span class="bars__v">4 ms</span>
+          </li>
+        </ul>
+
+        <div class="axis"><span>0</span><span>50</span><span>100</span><span>150</span><span>200 ms</span></div>
+
+        <div class="timeline">
+          <span class="timeline__lbl">today</span>
+          <div class="timeline__track">
+            <i class="timeline__seg" style="left:4%; width:26%"></i>
+            <i class="timeline__seg timeline__seg--lime" style="left:34%; width:9%"></i>
+            <i class="timeline__seg" style="left:47%; width:34%"></i>
+            <i class="timeline__seg" style="left:85%; width:8%"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── APPROVALS ───────────────────────── -->
+  <section class="sect">
+    <div class="wrap feat feat--flip">
+      <div class="panel approvals" data-reveal>
+        <div class="panel__head">
+          <span>#finance</span>
+          <span class="panel__meta">relay bot</span>
+        </div>
+        <div class="slack">
+          <div class="slack__ava" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 5.5 11.6 12 6 18.5M12.6 5.5 18.2 12l-5.6 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="slack__body">
+            <p class="slack__who">Relay <span>APP</span></p>
+            <p class="slack__msg">Refund of <b>$6,240</b> over the 5000 limit. Approve to release, deny to send it back to support.</p>
+            <div class="slack__fields">
+              <span><em>order</em>#48-2213</span>
+              <span><em>customer</em>Northwind</span>
+              <span><em>run</em>01:41:23</span>
+            </div>
+            <div class="slack__btns">
+              <button type="button" class="btn btn--lime btn--xs">Approve</button>
+              <button type="button" class="btn btn--ghost btn--xs">Deny</button>
+            </div>
+          </div>
+        </div>
+        <p class="slack__foot">answered in 26 minutes · no dashboard opened</p>
+      </div>
+
+      <div class="feat__copy" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>03 / approvals</span>
+        <h2>Approvals where<br />people already are</h2>
+        <p>
+          Send a step to Slack, get a yes or a no, keep moving.
+          Nobody learns another dashboard, and the answer is
+          written back to the run.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── RECORD ────────────────────────── -->
+  <section class="sect">
+    <div class="wrap feat">
+      <div class="feat__copy" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>04 / record</span>
+        <h2>Every run is on<br />the record</h2>
+        <p>
+          Inputs, outputs and timings for 90 days.
+          Replay any run before you trust it with money.
+        </p>
+      </div>
+
+      <div class="panel weeks" data-reveal>
+        <div class="panel__head">
+          <span>runs / day</span>
+          <span class="panel__meta">last 7 days</span>
+        </div>
+        <div class="weeks__grid" id="weeks">
+          <div class="wk"><i></i><i></i><i></i><i></i><i></i><span>mon</span></div>
+          <div class="wk"><i></i><i></i><i></i><i></i><i></i><span>tue</span></div>
+          <div class="wk"><i></i><i></i><i></i><i></i><i></i><span>wed</span></div>
+          <div class="wk"><i></i><i></i><i></i><i></i><i></i><span>thu</span></div>
+          <div class="wk"><i></i><i></i><i></i><i></i><i></i><span>fri</span></div>
+          <div class="wk wk--on"><i></i><i></i><i></i><i></i><i></i><span>sat</span></div>
+          <div class="wk"><i></i><i></i><i></i><i></i><i></i><span>sun</span></div>
+        </div>
+        <p class="weeks__note">replayed this week <b>1,204</b> times</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────── BORING ───────────────────────── -->
+  <section class="sect">
+    <div class="wrap">
+      <div class="boring__head" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>05 / infrastructure</span>
+        <div>
+          <h2>Boring in the ways<br />that matter.</h2>
+        </div>
+        <p class="boring__note">
+          Customers, press, uptime, downtime: the parts nobody
+          notices, and the parts that would end you.
+        </p>
+      </div>
+
+      <div class="boring__grid">
+        <article class="panel boring__card" data-reveal>
+          <h3>One runtime, every app</h3>
+          <p>
+            Relay holds the credentials, retries and rate limits, so a step
+            behaves the same on Stripe or on the API you wrote last week.
+          </p>
+
+          <div class="runtime" aria-hidden="true">
+            <span class="rt rt--l">stripe</span>
+            <span class="rt rt--l2">slack</span>
+            <span class="rt rt--core">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 5.5 11.6 12 6 18.5M12.6 5.5 18.2 12l-5.6 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="rt rt--r">postgres</span>
+            <span class="rt rt--r2">hubspot</span>
+            <svg class="runtime__lines" viewBox="0 0 100 60" preserveAspectRatio="none">
+              <path d="M18 22 C34 22, 36 30, 50 30" />
+              <path d="M18 40 C34 40, 36 30, 50 30" />
+              <path d="M50 30 C64 30, 66 22, 82 22" />
+              <path d="M50 30 C64 30, 66 40, 82 40" />
+            </svg>
+          </div>
+
+          <p class="caption">credentials · retries · rate limits · replay</p>
+        </article>
+
+        <article class="panel boring__card" data-reveal>
+          <h3>Runs where your data lives</h3>
+          <p>
+            Pick Frankfurt, Virginia or Sydney. Payloads and logs stay in the
+            region you choose, and the audit trail says so in writing.
+          </p>
+
+          <ul class="regions">
+            <li>
+              <span class="regions__n">eu-central-1<em>frankfurt</em></span>
+              <span class="regions__b"><i style="--w:88%; --c:var(--lime)"></i></span>
+              <span class="regions__v">48%</span>
+            </li>
+            <li>
+              <span class="regions__n">us-east-1<em>virginia</em></span>
+              <span class="regions__b"><i style="--w:62%"></i></span>
+              <span class="regions__v">35%</span>
+            </li>
+            <li>
+              <span class="regions__n">ap-southeast-2<em>sydney</em></span>
+              <span class="regions__b"><i style="--w:26%"></i></span>
+              <span class="regions__v">17%</span>
+            </li>
+          </ul>
+
+          <p class="caption">a payload never leaves</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── DAILY VIEW ────────────────────── -->
+  <section class="sect sect--tight">
+    <div class="wrap">
+      <div class="panel daily" data-reveal>
+        <div class="daily__cell">
+          <span class="panel__meta">daily view</span>
+          <div class="daily__bars">
+            <i style="--h:38%"></i><i style="--h:54%"></i><i style="--h:46%"></i>
+            <i style="--h:72%"></i><i style="--h:58%"></i><i style="--h:88%; --c:var(--lime)"></i><i style="--h:34%"></i>
+          </div>
+          <div class="daily__days"><span>mon</span><span>tue</span><span>wed</span><span>thu</span><span>fri</span><span>sat</span><span>sun</span></div>
+        </div>
+
+        <div class="daily__cell daily__cell--wide">
+          <span class="panel__meta">waiting on people</span>
+          <div class="faces">
+            <i>MS</i><i>OB</i><i>TE</i><i>JR</i><i>+2</i>
+          </div>
+          <p class="daily__big">3<span>approvals</span></p>
+          <p class="daily__note">Longest wait: 26 minutes, in #finance</p>
+        </div>
+
+        <div class="daily__cell daily__cell--wide">
+          <span class="panel__meta">failures and recoveries</span>
+          <svg class="wave" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M2 40 C24 12, 44 52, 66 32 S108 8, 130 34 S172 46, 198 18" />
+            <path class="wave--2" d="M2 30 C26 50, 46 14, 68 26 S110 52, 132 22 S174 10, 198 40" />
+          </svg>
+          <p class="daily__note">retried four times, then recovered</p>
+        </div>
+
+        <div class="daily__cell">
+          <span class="panel__meta">no person in the loop</span>
+          <p class="daily__stat">98.2%</p>
+          <p class="daily__note">of steps finish without a person in the loop</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ──────────────────────────── STATS ────────────────────────── -->
+  <section class="sect">
+    <div class="wrap">
+      <div class="stats__head" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>06 / case studies</span>
+        <h2>Numbers we did not<br />have to explain away.</h2>
+        <p class="stats__note">
+          Counts across every account, including the ones that churned.
+          An honest average, including the bad ones.
+        </p>
+      </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <p class="stat__n" data-count="29109">0</p>
+          <p class="stat__l">runs replayed before a payment step</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__n" data-count="41" data-suffix=" min">0</p>
+          <p class="stat__l">median wait for a human approval</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__n" data-count="0" data-suffix="%">0</p>
+          <p class="stat__l">payloads that left the chosen region</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__n" data-count="99.98" data-suffix="%">0</p>
+          <p class="stat__l">of scheduled runs started on time</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── QUOTES ───────────────────────── -->
+  <section class="sect" id="customers">
+    <div class="wrap">
+      <div class="quotes__head" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>07 / customers</span>
+        <h2>A Replay, seen from Relay.</h2>
+      </div>
+
+      <div class="quotes">
+        <figure class="quote" data-reveal>
+          <blockquote>
+            We killed four scripts nobody wanted to own and a
+            spreadsheet that had been lying to us.
+          </blockquote>
+          <figcaption>
+            <span class="quote__n">Marta Silvani</span>
+            <span class="quote__r">Head of Operations, Faym</span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote" data-reveal>
+          <blockquote>
+            Finance stopped asking me for the weekly export:
+            it just lands in the channel now.
+          </blockquote>
+          <figcaption>
+            <span class="quote__n">Owen Brandt</span>
+            <span class="quote__r">Ops Lead, Crosstts</span>
+          </figcaption>
+        </figure>
+
+        <figure class="quote" data-reveal>
+          <blockquote>
+            What sold my team was the log. When something
+            breaks we see the exact payload.
+          </blockquote>
+          <figcaption>
+            <span class="quote__n">Tom Ekeland</span>
+            <span class="quote__r">CTO, Fieldpoint</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── PRICING ───────────────────────── -->
+  <section class="sect" id="pricing">
+    <div class="wrap">
+      <div class="pricing__head" data-reveal>
+        <span class="sect__tag"><i class="dot"></i>08 / pricing</span>
+        <h2>You pay for runs,<br />not for seats.</h2>
+        <p class="pricing__note">
+          Invite the whole company. The bill moves with the work,
+          not with the headcount.
+        </p>
+      </div>
+
+      <div class="estimator" data-reveal>
+        <div class="estimator__left">
+          <span class="panel__meta">estimate</span>
+          <label for="runs">How many runs do you need?</label>
+          <input id="runs" type="range" min="1000" max="300000" step="1000" value="30000" />
+          <div class="estimator__scale"><span>1k</span><span>300k</span></div>
+        </div>
+        <div class="estimator__right">
+          <p class="estimator__price"><span id="price">$89</span><em>/ month</em></p>
+          <p class="estimator__runs"><span id="runsOut">30,000</span> runs a month</p>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3 class="plan__name">Starter</h3>
+          <p class="plan__price">$29<em>/ month</em></p>
+          <ul class="plan__list">
+            <li>3,000 runs a month</li>
+            <li>10 workflows</li>
+            <li>7 days of run history</li>
+            <li>email support</li>
+          </ul>
+          <a class="btn btn--ghost btn--full" href="#top">Start free</a>
+        </article>
+
+        <article class="plan plan--featured" data-reveal>
+          <span class="plan__flag">most picked</span>
+          <h3 class="plan__name">Team</h3>
+          <p class="plan__price">$89<em>/ month</em></p>
+          <ul class="plan__list">
+            <li>30,000 runs a month</li>
+            <li>unlimited workflows</li>
+            <li>90 days of run history</li>
+            <li>Slack approvals and code steps</li>
+          </ul>
+          <a class="btn btn--lime btn--full" href="#top">Start free</a>
+        </article>
+
+        <article class="plan" data-reveal>
+          <h3 class="plan__name">Scale</h3>
+          <p class="plan__price">$290<em>/ month</em></p>
+          <ul class="plan__list">
+            <li>300,000 runs a month</li>
+            <li>single sign-on and audit log</li>
+            <li>1 year of run history</li>
+            <li>named engineer, 4 hour response</li>
+          </ul>
+          <a class="btn btn--ghost btn--full" href="#top">Talk to us</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────── CTA ─────────────────────────── -->
+  <section class="cta">
+    <div class="wrap cta__in">
+      <div class="cta__copy">
+        <span class="sect__tag sect__tag--dark"><i class="dot dot--dark"></i>09 / start</span>
+        <h2>Pick the task you <span class="serif">hate most.</span></h2>
+        <p>Every run is visible, replayable and cheap to undo. That is the whole pitch.</p>
+        <a class="btn btn--dark" href="#pricing">Start free</a>
+        <p class="micro micro--dark">free for 14 days / no card / no call with sales</p>
+      </div>
+      <svg class="cta__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 5.5 11.6 12 6 18.5M12.6 5.5 18.2 12l-5.6 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 5.5 11.6 12 6 18.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 5.5 18.2 12l-5.6 6.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand__word">Relay</span>
+      <span class="foot__copy">© 2026 Relay Systems</span>
+    </div>
+    <nav class="foot__nav">
+      <a href="#product">Product</a>
+      <a href="#canvas">How it works</a>
+      <a href="#customers">Customers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#top">Status</a>
+      <a href="#top">Docs</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
